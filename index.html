@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Indexación IPC</title>
+  <link rel="stylesheet" href="indexacion.css">
+</head>
+<body>
+  <div class="contenedor">
+    <h1>Cuadro Sinóptico de Indexación IPC</h1>
+    
+    <div class="tabla-contenedor">
+      <table id="tablaIPC">
+        <thead>
+          <tr>
+            <th><b>A-Días</b></th>
+            <th><b>B-Meses Cotizados en la Historia Laboral</b></th>
+            <th><b>C-IBC sin indexar</b></th>
+            <th><b>D-IPC final</b></th>
+            <th><b>E-IPC inicial</b></th>
+            <th><b>F-Resultado D/E</b></th>
+            <th><b>G-IBC indexado a valor presente</b></th>
+            <th id="headerH"><b>H-IPC actualizado (G*30/9836)</b></th>
+          </tr>
+        </thead>
+        <tbody id="cuerpoTabla">
+          <!-- Filas dinámicas -->
+        </tbody>
+        <tfoot>
+          <tr id="filaTotal">
+            <td colspan="2"><strong>TOTAL</strong></td>
+            <td class="totalC">0.00</td>
+            <td class="totalD">0.00</td>
+            <td class="totalE">0.00</td>
+            <td class="totalF">0.00</td>
+            <td class="totalG">0.00</td>
+            <td class="totalH">0.00</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <div class="botones">
+      <button id="btnAgregar" class="btn-agregar">+ Agregar fila</button>
+      <button id="btnSumar" class="btn-sumar">Calcular Totales</button>
+      <button id="btnLimpiar" class="btn-limpiar">Limpiar tabla</button>
+    </div>
+
+    <div class="configuracion-divisor">
+      <div class="input-grupo">
+        <label for="divisorInput">Número de días laborados:</label>
+        <input type="number" id="divisorInput" value="9836" step="1">
+      </div>
+      <button id="btnGuardarDivisor" class="btn-guardar">Guardar y Actualizar</button>
+    </div>
+
+    <div id="resultadoTotal" class="resultado-total"></div>
+  </div>
+
+  <script src="indexacion.js"></script>
+</body>
+</html>
